@@ -171,8 +171,9 @@ input[type=range]{width:100%}
     ]}
   };
 
+  delete SCENES.home; delete SCENES.couple; delete SCENES.street;
   var $ = function (id) { return document.getElementById(id); };
-  var state = { src: "es", sceneKey: "home", subId: "kitchen", busy: false, rec: null, recOn: false };
+  var state = { src: "es", sceneKey: "friends", subId: "banter", busy: false, rec: null, recOn: false };
 
   function store(area, key, def) {
     try { var v = window[area].getItem(key); return v === null ? def : v; } catch (e) { return def; }
