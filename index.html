@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang='es'>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Nativo AI">
-<meta name="theme-color" content="#0b0d12">
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>
+<meta name='apple-mobile-web-app-title' content='Nativo AI'>
+<meta name='theme-color' content='#0b0d12'>
 <title>Nativo AI</title>
 <style>
 :root{--bg:#0b0d12;--card:#161a22;--card2:#1e232d;--line:#2a303c;--tx:#eef1f6;--mut:#8b94a6;--acc:#4d8dff;--acc2:#7c5cff;--ok:#33c48d;--warn:#ffb020;--bad:#ff5d6c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;-webkit-text-size-adjust:100%}
 body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 6px}
@@ -27,17 +27,6 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 16px 28
 .lang{flex:1;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-weight:600;font-size:15px}
 #swap{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));font-size:20px;transition:transform .35s}
 #swap.rot{transform:rotate(180deg)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.sub{display:none;margin:6px 0 10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.sub.on{display:block;animation:fd .2s}
-@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.sub .chip{background:var(--card2);margin:0 6px 6px 0;display:inline-block}
-.sub .chip.on{background:var(--acc2);border-color:var(--acc2)}
-.guide{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
-.guide b{color:var(--tx);font-weight:600}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:10px}
 textarea,input[type=text],input[type=password],select{width:100%;background:transparent;border:0;outline:0;color:var(--tx);font:inherit;font-size:17px;resize:none}
 textarea{min-height:92px}
@@ -50,8 +39,8 @@ textarea{min-height:92px}
 .btn:active{transform:scale(.97)}
 .spin{display:none;text-align:center;padding:22px;color:var(--mut)}
 .spin.on{display:block}
-.dots::after{content:"";animation:dt 1.2s steps(4,end) infinite}
-@keyframes dt{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.dots::after{content:'';animation:dt 1.2s steps(4,end) infinite}
+@keyframes dt{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 .analysis{margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(77,141,255,.1);border:1px solid rgba(77,141,255,.3);font-size:14px;line-height:1.5}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--card2);color:var(--mut)}
@@ -85,95 +74,58 @@ input[type=range]{width:100%}
 <body>
 <header>
   <h1>Nativo <span>AI</span></h1>
-  <div class="hbtns">
-    <button class="ib" id="btnHist" aria-label="Historial">🕘</button>
-    <button class="ib" id="btnSet" aria-label="Configuración">⚙️</button>
+  <div class='hbtns'>
+    <button class='ib' id='btnHist' aria-label='Historial'>🕘</button>
+    <button class='ib' id='btnSet' aria-label='Configuración'>⚙️</button>
   </div>
 </header>
 
 <main>
-  <section class="view on" id="v-main">
-    <div class="langbar">
-      <div class="lang" id="lSrc">Español (LatAm)</div>
-      <button id="swap" aria-label="Intercambiar idiomas">⇄</button>
-      <div class="lang" id="lTgt">English (US)</div>
+  <section class='view on' id='v-main'>
+    <div class='langbar'>
+      <div class='lang' id='lSrc'>Español (LatAm)</div>
+      <button id='swap' aria-label='Intercambiar idiomas'>⇄</button>
+      <div class='lang' id='lTgt'>English (US)</div>
     </div>
 
-    <div class="chips" id="scenes"></div>
-    <div class="sub" id="subs"></div>
-    <div class="guide" id="guide"></div>
-
-    <div class="box">
-      <textarea id="inp" placeholder="Escribe o dicta..."></textarea>
-      <input type="text" id="detail" placeholder="Detalle de la situación (opcional)">
-      <div class="row">
-        <button class="btn" id="mic">🎤 Dictar</button>
-        <button class="btn" id="clr">✕ Limpiar</button>
-        <button class="btn pri" id="go">Traducir</button>
+    <div class='box'>
+      <textarea id='inp' placeholder='Escribe o dicta...'></textarea>
+      <input type='text' id='detail' placeholder='Detalle de la situación (opcional)'>
+      <div class='row'>
+        <button class='btn' id='mic'>🎤 Dictar</button>
+        <button class='btn' id='clr'>✕ Limpiar</button>
+        <button class='btn pri' id='go'>Traducir</button>
       </div>
     </div>
 
-    <div class="spin" id="spin"><span class="dots">Razonando el contexto</span></div>
-    <div id="out"></div>
+    <div class='spin' id='spin'><span class='dots'>Razonando el contexto</span></div>
+    <div id='out'></div>
   </section>
 
-  <section class="view" id="v-hist">
-    <div class="vh"><button class="ib" data-back="1">‹</button><h2>Historial del hilo</h2></div>
-    <div class="row" style="margin:0 0 12px"><button class="btn" id="resetThread">↺ Reiniciar hilo</button></div>
-    <div id="histList"></div>
+  <section class='view' id='v-hist'>
+    <div class='vh'><button class='ib' data-back='1'>‹</button><h2>Historial del hilo</h2></div>
+    <div class='row' style='margin:0 0 12px'><button class='btn' id='resetThread'>↺ Reiniciar hilo</button></div>
+    <div id='histList'></div>
   </section>
 
-  <section class="view" id="v-set">
-    <div class="vh"><button class="ib" data-back="1">‹</button><h2>Configuración</h2></div>
-    <div class="fld"><label>Google Gemini API Key</label><div class="box"><input type="password" id="sKey" placeholder="AIza..." autocomplete="off" autocapitalize="off"></div></div>
-    <div class="fld"><label>Modelo</label><div class="box"><select id="sModel"><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
-    <div class="fld"><label>Velocidad de lectura: <span id="rv">0.90</span>x</label><div class="box"><input type="range" id="sRate" min="0.5" max="1.5" step="0.05" value="0.9"></div></div>
-    <div class="fld"><label>Perfil fijo de contexto personal</label><div class="box"><textarea id="sProf" placeholder="Ej.: Soy boliviano, vivo en Florida, hablo con vecinos y amigos de forma relajada..."></textarea></div></div>
-    <div class="row"><button class="btn" id="sTest">🔊 Probar audio</button><button class="btn pri" id="sSave">Guardar</button></div>
+  <section class='view' id='v-set'>
+    <div class='vh'><button class='ib' data-back='1'>‹</button><h2>Configuración</h2></div>
+    <div class='fld'><label>Google Gemini API Key</label><div class='box'><input type='password' id='sKey' placeholder='AIza...' autocomplete='off' autocapitalize='off'></div></div>
+    <div class='fld'><label>Modelo preferido</label><div class='box'><select id='sModel'><option value='gemini-3.5-flash-lite'>gemini-3.5-flash-lite</option><option value='gemini-4-hydrogen'>gemini-4-hydrogen</option></select></div></div>
+    <div class='fld'><label>Velocidad de lectura: <span id='rv'>0.90</span>x</label><div class='box'><input type='range' id='sRate' min='0.5' max='1.5' step='0.05' value='0.9'></div></div>
+    <div class='fld'><label>Perfil fijo de contexto personal</label><div class='box'><textarea id='sProf' placeholder='Ej.: Soy boliviano, vivo en Florida, hablo de forma relajada con vecinos y amigos...'></textarea></div></div>
+    <div class='row'><button class='btn' id='sTest'>🔊 Probar audio</button><button class='btn pri' id='sSave'>Guardar</button></div>
   </section>
 </main>
-<div id="toast"></div>
+<div id='toast'></div>
 
 <script>
 (function () {
-  "use strict";
-
-  var SCENES = {
-    home: { name: "🏠 Casa/Familia", subs: [
-      { id: "kitchen", name: "Cocina y comida", ex: ["Prueba esto, a ver si le falta sal.", "Taste this and tell me if it needs salt."], hint: "Comida, cocinar, probar platos en casa." },
-      { id: "joke", name: "Broma/Sarcasmo suave", ex: ["Qué manitos las tuyas, ¿eh?", "Nice job, butterfingers."], hint: "Humor ligero y sarcasmo afectuoso entre familiares; conserva la ironía." },
-      { id: "routine", name: "Rutina y mascota", ex: ["Saca al perro antes de que llueva.", "Take the dog out before it starts raining."], hint: "Tareas del hogar, horarios, mascotas." },
-      { id: "chill", name: "Charla relajada", ex: ["Hoy estuvo tranquilo, ¿no?", "Pretty chill day today, huh?"], hint: "Conversación casual en familia." }
-    ]},
-    couple: { name: "💕 Pareja", subs: [
-      { id: "morning", name: "Mañana/Desayuno", ex: ["Buenos días, mi vida, ¿dormiste bien?", "Morning, babe, did you sleep okay?"], hint: "Saludos de mañana, desayuno, tono tierno." },
-      { id: "care", name: "Cariñoso/Apoyo", ex: ["Estoy contigo, pase lo que pase.", "I've got you, no matter what."], hint: "Apoyo emocional, calidez genuina sin sonar cursi de libro." },
-      { id: "flirt", name: "Coqueteo/Juego", ex: ["Qué guapa te ves hoy, ¿a dónde vas?", "You look great today, where are you headed?"], hint: "Coqueteo ligero y juguetón, respetuoso." },
-      { id: "plans", name: "Planes juntos", ex: ["¿Qué te parece si salimos a cenar el sábado?", "How about we grab dinner Saturday?"], hint: "Proponer o coordinar planes de pareja." }
-    ]},
-    street: { name: "🛍️ Calle/Tiendas", subs: [
-      { id: "clothes", name: "Ropa y probadores", ex: ["¿Me la puedo probar en otra talla?", "Can I try it on in a different size?"], hint: "Compras de ropa: try on, fit, size. Evitar 'prove'." },
-      { id: "food", name: "Restaurante/Café", ex: ["¿Me trae la cuenta, por favor?", "Could I get the check, please?"], hint: "Pedir comida, cuenta, propina." },
-      { id: "dir", name: "Direcciones/Transporte", ex: ["Disculpe, ¿por dónde queda la farmacia?", "Excuse me, where's the pharmacy?"], hint: "Preguntar direcciones, transporte." },
-      { id: "serv", name: "Trámites y servicios", ex: ["Quisiera cambiar mi plan de celular.", "I'd like to change my cell phone plan."], hint: "Bancos, teléfono, servicios." }
-    ]},
-    friends: { name: "🍻 Amigos", subs: [
-      { id: "banter", name: "Bromas/Chuleo", ex: ["Ni modo, te ganamos otra vez.", "Oh well, we beat you again."], hint: "Burlas amistosas; mantener el humor." },
-      { id: "fplans", name: "Planes/Quedadas", ex: ["¿Te animas a ir al partido el domingo?", "You down to catch the game Sunday?"], hint: "Organizar salidas." },
-      { id: "sport", name: "Fútbol y videojuegos", ex: ["Ese gol estuvo increíble, ¿viste?", "That goal was insane, did you see it?"], hint: "Deportes y gaming, jerga natural." },
-      { id: "vent", name: "Desahogo/Consejo", ex: ["Hoy fue un día pesado, necesito desahogarme.", "Today was rough, I just need to vent."], hint: "Conversación emocional entre amigos." }
-    ]},
-    formal: { name: "💼 Formal/Trabajo", subs: [
-      { id: "mail", name: "Correo profesional", ex: ["Le escribo para dar seguimiento a nuestra reunión.", "I'm writing to follow up on our meeting."], hint: "Correos corteses y claros." },
-      { id: "meet", name: "Reunión", ex: ["Si le parece, pasemos al siguiente punto.", "If it works for everyone, let's move to the next item."], hint: "Reuniones, acuerdos, desacuerdos educados." },
-      { id: "interview", name: "Entrevista", ex: ["Tengo cinco años de experiencia en el área.", "I have five years of experience in the field."], hint: "Entrevistas laborales." },
-      { id: "client", name: "Atención al cliente", ex: ["Lamento el inconveniente, lo resolveremos hoy.", "Sorry for the inconvenience, we'll sort it out today."], hint: "Servicio al cliente, disculpas profesionales." }
-    ]}
-  };
-
-  delete SCENES.home; delete SCENES.couple; delete SCENES.street;
+  'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var state = { src: "es", sceneKey: "friends", subId: "banter", busy: false, rec: null, recOn: false };
+  var NL = String.fromCharCode(10);
+  var MODELS = ['gemini-3.5-flash-lite', 'gemini-4-hydrogen'];
+  var state = { src: 'es', busy: false, rec: null, recOn: false };
 
   function store(area, key, def) {
     try { var v = window[area].getItem(key); return v === null ? def : v; } catch (e) { return def; }
@@ -181,18 +133,18 @@ input[type=range]{width:100%}
   function put(area, key, val) { try { window[area].setItem(key, val); } catch (e) {} }
 
   var cfg = {
-    key: store("localStorage", "nativo_key", ""),
-    model: (function () { var m = store("localStorage", "nativo_model", "gemini-3.5-flash-lite"); return (m === "gemini-3.5-flash-lite" || m === "gemini-4-hydrogen") ? m : "gemini-3.5-flash-lite"; })(),
-    rate: parseFloat(store("localStorage", "nativo_rate", "0.9")) || 0.9,
-    profile: store("localStorage", "nativo_profile", "")
+    key: store('localStorage', 'nativo_key', ''),
+    model: (function () { var m = store('localStorage', 'nativo_model', MODELS[0]); return MODELS.indexOf(m) >= 0 ? m : MODELS[0]; })(),
+    rate: parseFloat(store('localStorage', 'nativo_rate', '0.9')) || 0.9,
+    profile: store('localStorage', 'nativo_profile', '')
   };
   var thread = [];
-  try { thread = JSON.parse(store("sessionStorage", "nativo_thread", "[]")) || []; } catch (e) { thread = []; }
-  function saveThread() { put("sessionStorage", "nativo_thread", JSON.stringify(thread)); }
+  try { thread = JSON.parse(store('sessionStorage', 'nativo_thread', '[]')) || []; } catch (e) { thread = []; }
+  function saveThread() { put('sessionStorage', 'nativo_thread', JSON.stringify(thread)); }
 
-  function tgt() { return state.src === "es" ? "en" : "es"; }
-  function locale(l) { return l === "es" ? "es-MX" : "en-US"; }
-  function langName(l) { return l === "es" ? "Español latinoamericano" : "Inglés estadounidense (US)"; }
+  function tgt() { return state.src === 'es' ? 'en' : 'es'; }
+  function locale(l) { return l === 'es' ? 'es-MX' : 'en-US'; }
+  function langName(l) { return l === 'es' ? 'Español latinoamericano' : 'Inglés estadounidense (US)'; }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -201,104 +153,55 @@ input[type=range]{width:100%}
     return n;
   }
   function toast(msg) {
-    var t = $("toast");
+    var t = $('toast');
     t.textContent = msg;
-    t.classList.add("on");
+    t.classList.add('on');
     clearTimeout(toast.t);
-    toast.t = setTimeout(function () { t.classList.remove("on"); }, 2600);
+    toast.t = setTimeout(function () { t.classList.remove('on'); }, 2600);
   }
 
-  /* ---------- Vistas ---------- */
   function show(name) {
-    ["main", "hist", "set"].forEach(function (v) { $("v-" + v).classList.toggle("on", v === name); });
-    if (name === "hist") renderHistory();
-    if (name === "set") loadSettings();
-    document.querySelector("main").scrollTop = 0;
+    ['main', 'hist', 'set'].forEach(function (v) { $('v-' + v).classList.toggle('on', v === name); });
+    if (name === 'hist') renderHistory();
+    if (name === 'set') loadSettings();
+    document.querySelector('main').scrollTop = 0;
   }
-  $("btnHist").addEventListener("click", function () { show("hist"); });
-  $("btnSet").addEventListener("click", function () { show("set"); });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function (b) {
-    b.addEventListener("click", function () { show("main"); });
+  $('btnHist').addEventListener('click', function () { show('hist'); });
+  $('btnSet').addEventListener('click', function () { show('set'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (b) {
+    b.addEventListener('click', function () { show('main'); });
   });
 
-  /* ---------- Idiomas ---------- */
   function updateLangUI() {
-    $("lSrc").textContent = state.src === "es" ? "Español (LatAm)" : "English (US)";
-    $("lTgt").textContent = state.src === "es" ? "English (US)" : "Español (LatAm)";
-    updateGuide();
+    $('lSrc').textContent = state.src === 'es' ? 'Español (LatAm)' : 'English (US)';
+    $('lTgt').textContent = state.src === 'es' ? 'English (US)' : 'Español (LatAm)';
+    $('inp').placeholder = state.src === 'es' ? 'Escribe o dicta...' : 'Type or dictate...';
   }
-  $("swap").addEventListener("click", function () {
+  $('swap').addEventListener('click', function () {
     if (state.recOn) stopRec();
     stopSpeak();
     state.src = tgt();
-    $("swap").classList.toggle("rot");
+    $('swap').classList.toggle('rot');
     updateLangUI();
-    toast("Origen: " + langName(state.src) + " · voz " + locale(state.src));
+    toast('Origen: ' + langName(state.src) + ' · voz ' + locale(state.src));
   });
 
-  /* ---------- Escenarios ---------- */
-  function currentSub() {
-    var subs = SCENES[state.sceneKey].subs;
-    for (var i = 0; i < subs.length; i++) if (subs[i].id === state.subId) return subs[i];
-    return subs[0];
-  }
-  function renderScenes() {
-    var box = $("scenes");
-    box.textContent = "";
-    Object.keys(SCENES).forEach(function (k) {
-      var b = el("button", "chip" + (k === state.sceneKey ? " on" : ""), SCENES[k].name);
-      b.addEventListener("click", function () {
-        if (state.sceneKey === k) {
-          $("subs").classList.toggle("on");
-        } else {
-          state.sceneKey = k;
-          state.subId = SCENES[k].subs[0].id;
-          $("subs").classList.add("on");
-        }
-        renderScenes(); renderSubs(); updateGuide();
-      });
-      box.appendChild(b);
-    });
-  }
-  function renderSubs() {
-    var box = $("subs");
-    box.textContent = "";
-    SCENES[state.sceneKey].subs.forEach(function (s) {
-      var b = el("button", "chip" + (s.id === state.subId ? " on" : ""), s.name);
-      b.addEventListener("click", function () {
-        state.subId = s.id;
-        renderSubs(); updateGuide();
-      });
-      box.appendChild(b);
-    });
-  }
-  function updateGuide() {
-    var s = currentSub();
-    var ex = state.src === "es" ? s.ex[0] : s.ex[1];
-    $("guide").textContent = "";
-    var b = el("b", null, "Ejemplo guía: ");
-    $("guide").appendChild(b);
-    $("guide").appendChild(document.createTextNode(ex));
-    $("inp").placeholder = ex;
-  }
-
-  /* ---------- Voz: síntesis ---------- */
   var voices = [];
   function loadVoices() { if (window.speechSynthesis) voices = window.speechSynthesis.getVoices() || []; }
   if (window.speechSynthesis) {
     loadVoices();
-    if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+    if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
   }
   function pickVoice(lang) {
-    var norm = function (s) { return String(s || "").replace("_", "-").toLowerCase(); };
-    var l = norm(lang), p = l.split("-")[0], i;
+    var norm = function (s) { return String(s || '').replace('_', '-').toLowerCase(); };
+    var l = norm(lang), p = l.split('-')[0], i;
     for (i = 0; i < voices.length; i++) if (norm(voices[i].lang) === l) return voices[i];
     for (i = 0; i < voices.length; i++) if (norm(voices[i].lang).indexOf(p) === 0) return voices[i];
     return null;
   }
   function stopSpeak() { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
   function speak(text, lang) {
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { toast("Tu navegador no soporta síntesis de voz"); return; }
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { toast('Tu navegador no soporta síntesis de voz'); return; }
     stopSpeak();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
@@ -308,14 +211,14 @@ input[type=range]{width:100%}
     window.speechSynthesis.speak(u);
   }
   function copyText(text) {
-    var done = function () { toast("Copiado ✓"); };
+    var done = function () { toast('Copiado ✓'); };
     var fallback = function () {
-      var ta = document.createElement("textarea");
+      var ta = document.createElement('textarea');
       ta.value = text;
-      ta.style.position = "fixed"; ta.style.opacity = "0";
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.focus(); ta.select();
-      try { document.execCommand("copy"); done(); } catch (e) { toast("No se pudo copiar"); }
+      try { document.execCommand('copy'); done(); } catch (e) { toast('No se pudo copiar'); }
       document.body.removeChild(ta);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -323,112 +226,106 @@ input[type=range]{width:100%}
     } else { fallback(); }
   }
 
-  /* ---------- Voz: dictado ---------- */
   function stopRec() {
     if (state.rec) { try { state.rec.stop(); } catch (e) {} }
     state.recOn = false;
-    $("mic").classList.remove("rec");
-    $("mic").textContent = "🎤 Dictar";
+    $('mic').classList.remove('rec');
+    $('mic').textContent = '🎤 Dictar';
   }
-  $("mic").addEventListener("click", function () {
+  $('mic').addEventListener('click', function () {
     if (state.recOn) { stopRec(); return; }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { toast("Dictado no disponible aquí. Usa el micrófono del teclado de iOS."); return; }
+    if (!SR) { toast('Dictado no disponible aquí. Usa el micrófono del teclado de iOS.'); return; }
     var r = new SR();
     r.lang = locale(state.src);
     r.interimResults = true;
     r.continuous = false;
-    var base = $("inp").value ? $("inp").value.replace(/\s+$/, "") + " " : "";
+    var cur = $('inp').value.trim();
+    var base = cur ? cur + ' ' : '';
     r.onresult = function (ev) {
-      var txt = "";
+      var txt = '';
       for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
-      $("inp").value = base + txt;
+      $('inp').value = base + txt;
     };
     r.onerror = function (ev) {
-      toast("Error de dictado: " + (ev.error || "desconocido"));
+      toast('Error de dictado: ' + (ev.error || 'desconocido'));
       stopRec();
     };
     r.onend = function () { stopRec(); };
     try {
       r.start();
       state.rec = r; state.recOn = true;
-      $("mic").classList.add("rec");
-      $("mic").textContent = "■ Detener";
-    } catch (e) { toast("No se pudo iniciar el micrófono"); }
+      $('mic').classList.add('rec');
+      $('mic').textContent = '■ Detener';
+    } catch (e) { toast('No se pudo iniciar el micrófono'); }
   });
 
-  $("clr").addEventListener("click", function () {
+  $('clr').addEventListener('click', function () {
     if (state.recOn) stopRec();
     stopSpeak();
-    $("inp").value = ""; $("detail").value = ""; $("out").textContent = "";
-    $("inp").focus();
+    $('inp').value = ''; $('detail').value = ''; $('out').textContent = '';
+    $('inp').focus();
   });
 
-  /* ---------- Prompt y llamada a Gemini ---------- */
+  function opt(label) {
+    return { label: label, text: '...', phonetic: 'pronunciación fonética práctica', connected: 'habla conectada: reducciones y enlaces (gonna, try-em-on...)', nuance: 'matiz de uso' };
+  }
   function buildSystem() {
-    var s = currentSub();
-    var sc = SCENES[state.sceneKey];
     var src = state.src, t = tgt();
     var recent = thread.slice(-8).map(function (h, i) {
-      return (i + 1) + ". [" + h.src + "→" + h.tgt + "] \"" + h.input + "\" => \"" + h.best + "\"";
-    }).join("\n");
+      return (i + 1) + '. [' + h.src + ' a ' + h.tgt + '] ' + JSON.stringify(h.input) + ' => ' + JSON.stringify(h.best);
+    }).join(NL);
+    var schema = {
+      analysis: 'breve análisis del razonamiento contextual (2-3 frases en español)',
+      intent: 'intención detectada',
+      tone: 'tono o subtexto (incluye sarcasmo si aplica)',
+      confidence: 'alta, media o baja, con el motivo en pocas palabras',
+      options: [opt('Más natural/cotidiana'), opt('Coloquial/rápida o expresiva'), opt('Más cortés o alternativa')],
+      alert: { avoid: 'traducción literal o falso amigo a evitar', why: 'por qué', use_instead: 'qué usar en su lugar' }
+    };
     var lines = [
-      "Eres Nativo AI: traductor humano y contextual, hablante nativo bilingüe de español latinoamericano e inglés estadounidense conversacional.",
-      "Traduce de " + langName(src) + " a " + langName(t) + ".",
-      "REGLAS: prohibido traducir palabra por palabra o usar inglés/español rígido de libro. Razona el contexto, la intención, el subtexto, el sarcasmo o humor ligero y el registro. Detecta falsos amigos y calcos (ej.: 'probar' comida/ropa = taste / try on, no 'prove'; 'manitos' en broma = alusión a torpeza, no 'little hands'). Usa phrasal verbs reales y naturales (try on, soak up, spill over, etc.) cuando correspondan.",
-      "Si el destino es inglés, usa inglés de EE. UU. conversacional con contracciones. Si el destino es español, usa español latinoamericano natural (neutro-mexicano, sin voseo ni regionalismos extremos).",
-      "ESCENARIO: " + sc.name + " > " + s.name + ". Pista: " + s.hint,
-      cfg.profile ? "PERFIL DEL USUARIO: " + cfg.profile : "",
-      recent ? "HILO PREVIO (mantén coherencia de tono, tratamiento y referentes):\n" + recent : "",
-      "Responde SOLO con JSON válido, sin markdown ni texto adicional, con esta estructura exacta:",
-      "{\"analysis\":\"breve análisis del razonamiento contextual (2-3 frases en español)\",\"intent\":\"intención detectada\",\"tone\":\"tono/subtexto (incl. sarcasmo si aplica)\",\"confidence\":\"alta|media|baja y por qué en pocas palabras\",\"options\":[{\"label\":\"Más natural/cotidiana\",\"text\":\"...\",\"phonetic\":\"pronunciación fonética práctica para hispanohablante\",\"connected\":\"explicación de habla conectada: reducciones, enlaces (gonna, try-'em-on...)\",\"nuance\":\"matiz de uso\"},{\"label\":\"Coloquial/rápida o expresiva\",...},{\"label\":\"Más cortés o alternativa\",...}],\"alert\":{\"avoid\":\"traducción literal o falso amigo a evitar\",\"why\":\"por qué\",\"use_instead\":\"qué usar en su lugar\"}}",
-      "Exactamente 3 opciones diferenciadas en 'options'. Los campos 'phonetic' y 'connected' deben ayudar a un hispanohablante a pronunciar la opción de forma natural (si el destino es español, adapta la ayuda a un angloparlante). Todos los textos explicativos van en español."
+      'Eres Nativo AI: traductor humano y contextual, hablante nativo bilingüe de español latinoamericano e inglés estadounidense conversacional.',
+      'Traduce de ' + langName(src) + ' a ' + langName(t) + '.',
+      'REGLAS: prohibido traducir palabra por palabra o usar inglés o español rígido de libro. Deduce del propio texto, del detalle situacional, del perfil y del hilo previo el contexto, la intención, el subtexto, el sarcasmo o humor ligero y el registro. Detecta falsos amigos y calcos (ej.: probar comida o ropa = taste o try on, no prove; manitos en broma = alusión a torpeza, no little hands). Usa phrasal verbs reales y naturales (try on, soak up, spill over, etc.) cuando correspondan.',
+      'Si el destino es inglés, usa inglés de EE. UU. conversacional con contracciones. Si el destino es español, usa español latinoamericano natural (neutro, sin voseo ni regionalismos extremos).',
+      cfg.profile ? 'PERFIL DEL USUARIO: ' + cfg.profile : '',
+      recent ? 'HILO PREVIO (mantén coherencia de tono, tratamiento y referentes):' + NL + recent : '',
+      'Responde SOLO con JSON válido, sin markdown ni texto adicional, con exactamente esta estructura (reemplaza los textos de ejemplo por contenido real; en options el campo text es la traducción):',
+      JSON.stringify(schema),
+      'Exactamente 3 opciones diferenciadas en options. Los campos phonetic y connected deben ayudar a un hispanohablante a pronunciar la opción de forma natural (si el destino es español, adapta la ayuda a un angloparlante). Todos los textos explicativos van en español.'
     ];
-    return lines.filter(function (x) { return x; }).join("\n");
+    return lines.filter(function (x) { return x; }).join(NL);
   }
 
   function parseJSON(raw) {
-    var t = String(raw || "").replace(/^\s*```(?:json)?/i, "").replace(/```\s*$/, "").trim();
+    var t = String(raw || '').trim();
     try { return JSON.parse(t); } catch (e) {}
-    var a = t.indexOf("{"), b = t.lastIndexOf("}");
+    var a = t.indexOf('{'), b = t.lastIndexOf('}');
     if (a >= 0 && b > a) return JSON.parse(t.slice(a, b + 1));
-    throw new Error("La IA no devolvió JSON válido.");
+    throw new Error('La IA no devolvió JSON válido.');
   }
 
-  var MODELS = ["gemini-3.5-flash-lite", "gemini-4-hydrogen"];
-function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-function isBusy(e) { var s = e && e.status; return s === 429 || s === 500 || s === 503 || s === 504 || /demand|overload|unavailable|try again|quota/i.test(String(e && e.message)); }
-function callGemini(userText) {
-  var order = [cfg.model].concat(MODELS.filter(function (m) { return m !== cfg.model; }));
-  var delays = [1000, 2500];
-  var mi = 0, attempt = 0;
-  function step() {
-    var model = order[mi];
-    $("spin").firstChild.textContent = "Razonando el contexto (" + model + ")";
-    return callGeminiOnce(userText, model).catch(function (e) {
-      if (!isBusy(e)) throw e;
-      if (attempt < delays.length) { var d = delays[attempt++] + Math.random() * 500; return sleep(d).then(step); }
-      if (mi < order.length - 1) { mi++; attempt = 0; return step(); }
-      throw new Error("Todos los modelos están saturados ahora mismo. Intenta de nuevo en unos minutos.");
-    });
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function isBusy(e) {
+    var s = e && e.status;
+    return s === 429 || s === 500 || s === 503 || s === 504 || /demand|overload|unavailable|try again|quota/i.test(String(e && e.message));
   }
-  return step();
-}
-function callGeminiOnce(userText, model) {
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+
+  function callGeminiOnce(userText, model) {
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
     var body = {
       systemInstruction: { parts: [{ text: buildSystem() }] },
-      contents: [{ role: "user", parts: [{ text: userText }] }],
-      generationConfig: { responseMimeType: "application/json" }
+      contents: [{ role: 'user', parts: [{ text: userText }] }],
+      generationConfig: { responseMimeType: 'application/json' }
     };
     return fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": cfg.key },
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
       body: JSON.stringify(body)
     }).then(function (res) {
       return res.json().then(function (j) {
         if (!res.ok) {
-          var m = j && j.error && j.error.message ? j.error.message : "HTTP " + res.status;
+          var m = j && j.error && j.error.message ? j.error.message : 'HTTP ' + res.status;
           var er = new Error(m); er.status = res.status; throw er;
         }
         return j;
@@ -436,115 +333,127 @@ function callGeminiOnce(userText, model) {
     }).then(function (j) {
       var c = j.candidates && j.candidates[0];
       if (!c || !c.content || !c.content.parts) {
-        var why = (j.promptFeedback && j.promptFeedback.blockReason) || (c && c.finishReason) || "respuesta vacía";
-        throw new Error("Sin contenido: " + why);
+        var why = (j.promptFeedback && j.promptFeedback.blockReason) || (c && c.finishReason) || 'respuesta vacía';
+        throw new Error('Sin contenido: ' + why);
       }
-      var txt = c.content.parts.map(function (p) { return p.text || ""; }).join("");
+      var txt = c.content.parts.map(function (p) { return p.text || ''; }).join('');
       return parseJSON(txt);
     });
   }
 
-  $("go").addEventListener("click", function () {
+  function callGemini(userText) {
+    var order = [cfg.model].concat(MODELS.filter(function (m) { return m !== cfg.model; }));
+    var delays = [1000, 2500];
+    var mi = 0, attempt = 0;
+    function step() {
+      var model = order[mi];
+      $('spin').firstChild.textContent = 'Razonando el contexto (' + model + ')';
+      return callGeminiOnce(userText, model).catch(function (e) {
+        if (!isBusy(e)) throw e;
+        if (attempt < delays.length) { var d = delays[attempt++] + Math.random() * 500; return sleep(d).then(step); }
+        if (mi < order.length - 1) { mi++; attempt = 0; return step(); }
+        throw new Error('Todos los modelos están saturados ahora mismo. Intenta de nuevo en unos minutos.');
+      });
+    }
+    return step();
+  }
+
+  $('go').addEventListener('click', function () {
     if (state.busy) return;
-    var text = $("inp").value.trim();
-    if (!text) { toast("Escribe o dicta algo primero"); return; }
-    if (!cfg.key) { toast("Falta la API Key en Configuración"); show("set"); return; }
+    var text = $('inp').value.trim();
+    if (!text) { toast('Escribe o dicta algo primero'); return; }
+    if (!cfg.key) { toast('Falta la API Key en Configuración'); show('set'); return; }
     if (state.recOn) stopRec();
     stopSpeak();
-    var detail = $("detail").value.trim();
-    var userText = "Texto a traducir:\n" + text + (detail ? "\n\nDetalle situacional: " + detail : "");
+    var detail = $('detail').value.trim();
+    var userText = 'Texto a traducir:' + NL + text + (detail ? NL + NL + 'Detalle situacional: ' + detail : '');
     state.busy = true;
-    $("go").disabled = true;
-    $("spin").classList.add("on");
-    $("out").textContent = "";
+    $('go').disabled = true;
+    $('spin').classList.add('on');
+    $('out').textContent = '';
     var srcAt = state.src, tgtAt = tgt();
     callGemini(userText).then(function (data) {
       var opts = Array.isArray(data.options) ? data.options.slice(0, 3) : [];
-      if (!opts.length) throw new Error("La respuesta no incluye opciones.");
+      if (!opts.length) throw new Error('La respuesta no incluye opciones.');
       data.options = opts;
       renderResult(data, tgtAt);
-      thread.push({ input: text, src: srcAt, tgt: tgtAt, best: String(opts[0].text || ""), data: data, ts: Date.now() });
+      thread.push({ input: text, src: srcAt, tgt: tgtAt, best: String(opts[0].text || ''), data: data, ts: Date.now() });
       if (thread.length > 30) thread = thread.slice(-30);
       saveThread();
     }).catch(function (e) {
-      var d = el("div", "err", "Error: " + (e && e.message ? e.message : e));
-      $("out").appendChild(d);
+      $('out').appendChild(el('div', 'err', 'Error: ' + (e && e.message ? e.message : e)));
     }).then(function () {
       state.busy = false;
-      $("go").disabled = false;
-      $("spin").classList.remove("on");
+      $('go').disabled = false;
+      $('spin').classList.remove('on');
     });
   });
 
-  /* ---------- Render ---------- */
   function kv(label, val) {
-    var d = el("div", "kv");
-    d.appendChild(el("b", null, label));
-    var s = el("span", label === "Pronunciación" ? "ph" : null, val);
-    d.appendChild(s);
+    var d = el('div', 'kv');
+    d.appendChild(el('b', null, label));
+    d.appendChild(el('span', label === 'Pronunciación' ? 'ph' : null, val));
     return d;
   }
   function makeCard(o, lang, idx) {
-    var c = el("div", "card");
-    c.appendChild(el("div", "lb", (idx + 1) + ". " + (o.label || "Opción")));
-    c.appendChild(el("div", "tt", o.text || ""));
-    if (o.phonetic) c.appendChild(kv("Pronunciación", o.phonetic));
-    if (o.connected) c.appendChild(kv("Habla conectada", o.connected));
-    if (o.nuance) c.appendChild(kv("Matiz de uso", o.nuance));
-    var r = el("div", "row");
-    var p = el("button", "btn sm", "🔊 Escuchar");
-    p.addEventListener("click", function () { speak(String(o.text || ""), locale(lang)); });
-    var cp = el("button", "btn sm", "📋 Copiar");
-    cp.addEventListener("click", function () { copyText(String(o.text || "")); });
+    var c = el('div', 'card');
+    c.appendChild(el('div', 'lb', (idx + 1) + '. ' + (o.label || 'Opción')));
+    c.appendChild(el('div', 'tt', o.text || ''));
+    if (o.phonetic) c.appendChild(kv('Pronunciación', o.phonetic));
+    if (o.connected) c.appendChild(kv('Habla conectada', o.connected));
+    if (o.nuance) c.appendChild(kv('Matiz de uso', o.nuance));
+    var r = el('div', 'row');
+    var p = el('button', 'btn sm', '🔊 Escuchar');
+    p.addEventListener('click', function () { speak(String(o.text || ''), locale(lang)); });
+    var cp = el('button', 'btn sm', '📋 Copiar');
+    cp.addEventListener('click', function () { copyText(String(o.text || '')); });
     r.appendChild(p); r.appendChild(cp);
     c.appendChild(r);
     return c;
   }
   function renderResult(d, lang) {
-    var out = $("out");
-    out.textContent = "";
-    var a = el("div", "analysis");
-    a.appendChild(el("div", null, d.analysis || ""));
-    var tags = el("div", "tags");
-    if (d.intent) tags.appendChild(el("span", "tag", "Intención: " + d.intent));
-    if (d.tone) tags.appendChild(el("span", "tag", "Tono: " + d.tone));
-    if (d.confidence) tags.appendChild(el("span", "tag", "Confianza: " + d.confidence));
+    var out = $('out');
+    out.textContent = '';
+    var a = el('div', 'analysis');
+    a.appendChild(el('div', null, d.analysis || ''));
+    var tags = el('div', 'tags');
+    if (d.intent) tags.appendChild(el('span', 'tag', 'Intención: ' + d.intent));
+    if (d.tone) tags.appendChild(el('span', 'tag', 'Tono: ' + d.tone));
+    if (d.confidence) tags.appendChild(el('span', 'tag', 'Confianza: ' + d.confidence));
     a.appendChild(tags);
     out.appendChild(a);
     d.options.forEach(function (o, i) { out.appendChild(makeCard(o, lang, i)); });
     if (d.alert) {
-      var al = el("div", "alert");
-      al.appendChild(el("h3", null, "⚠️ Evita esta traducción literal"));
-      if (d.alert.avoid) al.appendChild(el("div", null, "❌ " + d.alert.avoid));
-      if (d.alert.why) al.appendChild(el("div", null, d.alert.why));
-      if (d.alert.use_instead) al.appendChild(el("div", null, "✅ Mejor: " + d.alert.use_instead));
+      var al = el('div', 'alert');
+      al.appendChild(el('h3', null, '⚠️ Evita esta traducción literal'));
+      if (d.alert.avoid) al.appendChild(el('div', null, '❌ ' + d.alert.avoid));
+      if (d.alert.why) al.appendChild(el('div', null, d.alert.why));
+      if (d.alert.use_instead) al.appendChild(el('div', null, '✅ Mejor: ' + d.alert.use_instead));
       out.appendChild(al);
     }
-    out.scrollIntoView({ behavior: "smooth", block: "start" });
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  /* ---------- Historial ---------- */
   function renderHistory() {
-    var box = $("histList");
-    box.textContent = "";
-    if (!thread.length) { box.appendChild(el("div", "empty", "Aún no hay traducciones en este hilo.")); return; }
+    var box = $('histList');
+    box.textContent = '';
+    if (!thread.length) { box.appendChild(el('div', 'empty', 'Aún no hay traducciones en este hilo.')); return; }
     thread.slice().reverse().forEach(function (h) {
-      var it = el("div", "hi");
-      it.appendChild(el("div", "s", h.src.toUpperCase() + " → " + h.tgt.toUpperCase() + " · " + h.input));
-      it.appendChild(el("div", "t", h.best));
-      var r = el("div", "row");
-      var p = el("button", "btn sm", "🔊");
-      p.addEventListener("click", function () { speak(h.best, locale(h.tgt)); });
-      var c = el("button", "btn sm", "📋");
-      c.addEventListener("click", function () { copyText(h.best); });
-      var v = el("button", "btn sm", "Ver tarjetas");
-      v.addEventListener("click", function () {
+      var it = el('div', 'hi');
+      it.appendChild(el('div', 's', h.src.toUpperCase() + ' → ' + h.tgt.toUpperCase() + ' · ' + h.input));
+      it.appendChild(el('div', 't', h.best));
+      var r = el('div', 'row');
+      var p = el('button', 'btn sm', '🔊');
+      p.addEventListener('click', function () { speak(h.best, locale(h.tgt)); });
+      var c = el('button', 'btn sm', '📋');
+      c.addEventListener('click', function () { copyText(h.best); });
+      var v = el('button', 'btn sm', 'Ver tarjetas');
+      v.addEventListener('click', function () {
         if (h.data && h.data.options) {
           state.src = h.src;
-          $("swap").classList.toggle("rot");
           updateLangUI();
-          $("inp").value = h.input;
-          show("main");
+          $('inp').value = h.input;
+          show('main');
           renderResult(h.data, h.tgt);
         }
       });
@@ -553,55 +462,49 @@ function callGeminiOnce(userText, model) {
       box.appendChild(it);
     });
   }
-  $("resetThread").addEventListener("click", function () {
+  $('resetThread').addEventListener('click', function () {
     thread = [];
     saveThread();
     renderHistory();
-    toast("Hilo reiniciado");
+    toast('Hilo reiniciado');
   });
 
-  /* ---------- Configuración ---------- */
   function loadSettings() {
-    $("sKey").value = cfg.key;
-    $("sModel").value = cfg.model;
-    $("sRate").value = cfg.rate;
-    $("rv").textContent = cfg.rate.toFixed(2);
-    $("sProf").value = cfg.profile;
+    $('sKey').value = cfg.key;
+    $('sModel').value = cfg.model;
+    $('sRate').value = cfg.rate;
+    $('rv').textContent = cfg.rate.toFixed(2);
+    $('sProf').value = cfg.profile;
   }
-  $("sRate").addEventListener("input", function () { $("rv").textContent = parseFloat($("sRate").value).toFixed(2); });
-  $("sSave").addEventListener("click", function () {
-    cfg.key = $("sKey").value.trim();
-    cfg.model = $("sModel").value;
-    cfg.rate = parseFloat($("sRate").value) || 0.9;
-    cfg.profile = $("sProf").value.trim();
-    put("localStorage", "nativo_key", cfg.key);
-    put("localStorage", "nativo_model", cfg.model);
-    put("localStorage", "nativo_rate", String(cfg.rate));
-    put("localStorage", "nativo_profile", cfg.profile);
-    toast("Configuración guardada ✓");
-    show("main");
+  $('sRate').addEventListener('input', function () { $('rv').textContent = parseFloat($('sRate').value).toFixed(2); });
+  $('sSave').addEventListener('click', function () {
+    cfg.key = $('sKey').value.trim();
+    cfg.model = $('sModel').value;
+    cfg.rate = parseFloat($('sRate').value) || 0.9;
+    cfg.profile = $('sProf').value.trim();
+    put('localStorage', 'nativo_key', cfg.key);
+    put('localStorage', 'nativo_model', cfg.model);
+    put('localStorage', 'nativo_rate', String(cfg.rate));
+    put('localStorage', 'nativo_profile', cfg.profile);
+    toast('Configuración guardada ✓');
+    show('main');
   });
-  $("sTest").addEventListener("click", function () {
-    cfg.rate = parseFloat($("sRate").value) || cfg.rate;
+  $('sTest').addEventListener('click', function () {
+    cfg.rate = parseFloat($('sRate').value) || cfg.rate;
     var l = locale(tgt());
-    speak(l === "en-US" ? "Hey, I'm gonna try them on real quick." : "Oye, ahorita me los pruebo rapidito.", l);
+    speak(l === 'en-US' ? 'Hey, I am gonna try them on real quick.' : 'Oye, ahorita me los pruebo rapidito.', l);
   });
 
-  /* ---------- PWA manifest embebido ---------- */
   try {
-    var man = { name: "Nativo AI", short_name: "Nativo AI", display: "standalone", background_color: "#0b0d12", theme_color: "#0b0d12", start_url: "." };
-    var lk = document.createElement("link");
-    lk.rel = "manifest";
-    lk.href = URL.createObjectURL(new Blob([JSON.stringify(man)], { type: "application/json" }));
+    var man = { name: 'Nativo AI', short_name: 'Nativo AI', display: 'standalone', background_color: '#0b0d12', theme_color: '#0b0d12', start_url: '.' };
+    var lk = document.createElement('link');
+    lk.rel = 'manifest';
+    lk.href = URL.createObjectURL(new Blob([JSON.stringify(man)], { type: 'application/json' }));
     document.head.appendChild(lk);
   } catch (e) {}
 
-  /* ---------- Inicio ---------- */
-  renderScenes();
-  renderSubs();
-  $("subs").classList.add("on");
   updateLangUI();
-  if (!cfg.key) setTimeout(function () { toast("Añade tu API Key en ⚙️"); }, 600);
+  if (!cfg.key) setTimeout(function () { toast('Añade tu API Key en ⚙️'); }, 600);
 })();
 </script>
 </body>
