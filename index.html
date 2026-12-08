@@ -126,7 +126,7 @@ input[type=range]{width:100%}
   <section class="view" id="v-set">
     <div class="vh"><button class="ib" data-back="1">‹</button><h2>Configuración</h2></div>
     <div class="fld"><label>Google Gemini API Key</label><div class="box"><input type="password" id="sKey" placeholder="AIza..." autocomplete="off" autocapitalize="off"></div></div>
-    <div class="fld"><label>Modelo</label><div class="box"><select id="sModel"><option value="gemini-2.5-flash">gemini-2.5-flash</option><option value="gemini-2.5-pro">gemini-2.5-pro</option></select></div></div>
+    <div class="fld"><label>Modelo</label><div class="box"><select id="sModel"><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
     <div class="fld"><label>Velocidad de lectura: <span id="rv">0.90</span>x</label><div class="box"><input type="range" id="sRate" min="0.5" max="1.5" step="0.05" value="0.9"></div></div>
     <div class="fld"><label>Perfil fijo de contexto personal</label><div class="box"><textarea id="sProf" placeholder="Ej.: Soy boliviano, vivo en Florida, hablo con vecinos y amigos de forma relajada..."></textarea></div></div>
     <div class="row"><button class="btn" id="sTest">🔊 Probar audio</button><button class="btn pri" id="sSave">Guardar</button></div>
@@ -181,7 +181,7 @@ input[type=range]{width:100%}
 
   var cfg = {
     key: store("localStorage", "nativo_key", ""),
-    model: store("localStorage", "nativo_model", "gemini-2.5-flash"),
+    model: (function () { var m = store("localStorage", "nativo_model", "gemini-3.5-flash-lite"); return (m === "gemini-3.5-flash-lite" || m === "gemini-4-hydrogen") ? m : "gemini-3.5-flash-lite"; })(),
     rate: parseFloat(store("localStorage", "nativo_rate", "0.9")) || 0.9,
     profile: store("localStorage", "nativo_profile", "")
   };
@@ -399,7 +399,7 @@ input[type=range]{width:100%}
     var body = {
       systemInstruction: { parts: [{ text: buildSystem() }] },
       contents: [{ role: "user", parts: [{ text: userText }] }],
-      generationConfig: { temperature: 0.7, responseMimeType: "application/json" }
+      generationConfig: { responseMimeType: "application/json" }
     };
     return fetch(url, {
       method: "POST",
