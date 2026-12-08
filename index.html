@@ -394,8 +394,27 @@ input[type=range]{width:100%}
     throw new Error("La IA no devolvió JSON válido.");
   }
 
-  function callGemini(userText) {
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(cfg.model) + ":generateContent";
+  var MODELS = ["gemini-3.5-flash-lite", "gemini-4-hydrogen"];
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function isBusy(e) { var s = e && e.status; return s === 429 || s === 500 || s === 503 || s === 504 || /demand|overload|unavailable|try again|quota/i.test(String(e && e.message)); }
+function callGemini(userText) {
+  var order = [cfg.model].concat(MODELS.filter(function (m) { return m !== cfg.model; }));
+  var delays = [1000, 2500];
+  var mi = 0, attempt = 0;
+  function step() {
+    var model = order[mi];
+    $("spin").firstChild.textContent = "Razonando el contexto (" + model + ")";
+    return callGeminiOnce(userText, model).catch(function (e) {
+      if (!isBusy(e)) throw e;
+      if (attempt < delays.length) { var d = delays[attempt++] + Math.random() * 500; return sleep(d).then(step); }
+      if (mi < order.length - 1) { mi++; attempt = 0; return step(); }
+      throw new Error("Todos los modelos están saturados ahora mismo. Intenta de nuevo en unos minutos.");
+    });
+  }
+  return step();
+}
+function callGeminiOnce(userText, model) {
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
     var body = {
       systemInstruction: { parts: [{ text: buildSystem() }] },
       contents: [{ role: "user", parts: [{ text: userText }] }],
@@ -409,7 +428,7 @@ input[type=range]{width:100%}
       return res.json().then(function (j) {
         if (!res.ok) {
           var m = j && j.error && j.error.message ? j.error.message : "HTTP " + res.status;
-          throw new Error(m);
+          var er = new Error(m); er.status = res.status; throw er;
         }
         return j;
       });
